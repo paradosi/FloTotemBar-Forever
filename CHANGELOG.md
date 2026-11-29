@@ -4,7 +4,10 @@ All notable changes to FloTotemBar-Forever will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [Unreleased]
+## [1.6.2] - 2026-11-29
+
+### Fixed
+- An error on opening the settings (`attempt to index upvalue 'W'`) after updating over an older install. WoW Forever kept loading a file left behind by version 1.4.0; this version replaces it
 
 ### Changed
 - Renamed FloTotemBar Forever. The AddOns folder is still `FloTotemBar`, so your settings carry over

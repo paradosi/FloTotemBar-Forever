@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: FloTotemBar Forever
+## Author: paradosi-Dreamscythe
+## Notes: Totem, trap, and seal bars with timers. Originally by Floraline.
+## Version: 1.6.2
+## IconTexture: Interface\AddOns\FloTotemBar\media\textures\logo_64
+## AddonCompartmentFunc: FloTotemBar_OnMinimapClick
+## Category-enUS: Shaman
+## OptionalDeps: Masque, FloAspectBar
+## X-Website: https://github.com/paradosi/FloTotemBar-Forever
+## X-Wago-ID: L6J9BQNv
+## X-Curse-Project-ID: 1461030
+## SavedVariablesPerCharacter: FLOTOTEMBAR_OPTIONS
+Theme.lua
+Widgets.lua
+FloLib.xml
+FloTotemBar.xml
