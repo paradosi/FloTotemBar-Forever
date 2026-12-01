@@ -4,7 +4,7 @@ All notable changes to FloTotemBar-Forever will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [Unreleased]
+## [1.6.3] - 2026-12-01
 
 ### Fixed
 - The minimap button now works with addons that gather minimap buttons, such as Leatrix Plus ("Combine addon buttons"), HidingBar or ElvUI. They showed "This is a custom button" in place of its tooltip. The button now uses the standard LibDBIcon library, and it keeps its place on the minimap

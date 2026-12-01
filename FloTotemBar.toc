@@ -2,7 +2,7 @@
 ## Title: FloTotemBar Forever
 ## Author: paradosi-Dreamscythe
 ## Notes: Totem, trap, and seal bars with timers. Originally by Floraline.
-## Version: 1.6.2
+## Version: 1.6.3
 ## IconTexture: Interface\AddOns\FloTotemBar\media\textures\logo_64
 ## AddonCompartmentFunc: FloTotemBar_OnMinimapClick
 ## Category-enUS: Shaman
