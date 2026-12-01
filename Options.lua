@@ -148,9 +148,9 @@ function FloTotemBar_InitOptions()
 	end
 
 	-- Minimap button. Its settings are per character but not per talent group.
-	FLOTOTEMBAR_OPTIONS.minimap = FLOTOTEMBAR_OPTIONS.minimap or { angle = MINIMAP_DEFAULT_ANGLE };
+	FLOTOTEMBAR_OPTIONS.minimap = FLOTOTEMBAR_OPTIONS.minimap or { minimapPos = MINIMAP_DEFAULT_ANGLE };
 	if not minimapButton then
-		minimapButton = FloLib_CreateMinimapButton("FloTotemBarMinimapButton", FLOTOTEMBAR_OPTIONS.minimap,
+		minimapButton = FloLib_CreateMinimapButton("FloTotemBar", FLOTOTEMBAR_OPTIONS.minimap,
 			ICON, FloTotemBar_OnMinimapClick, MinimapTooltip);
 	end
 
