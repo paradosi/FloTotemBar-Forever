@@ -26,6 +26,7 @@ Originally created by **Floraline** (MPL 2.0). Maintained for WoW Forever by **p
 - **Show/hide borders** — Toggle bar borders via right-click menu
 - **Per-spell visibility** — Hide spells you don't use
 - **Scalable** — Adjust bar scale in the settings or via slash command
+- **Vertical bars** — Optional: each bar's buttons in a column, top down. For shamans the layouts turn with them, so "2 Rows" becomes "2 Columns" and so on (settings, or `/ftb vertical`)
 - **Settings panel** — in the same look as the other WoW Forever addons (navy, gold, two columns). Shamans pick the bars' layout there too. Esc > Options > AddOns > FloTotemBar Forever, or **Options...** in a bar's right-click menu
 - **Minimap button** — Left-click for settings, right-click to lock/unlock the bars, drag to move it; can be turned off (WoW Forever also lists the addon in the addon compartment)
 - **Masque support** — Optional button skinning with Masque
@@ -61,6 +62,7 @@ header, and its **Help and bug reports** button opens this repository's address,
 | `/ftb options` | Open the settings panel |
 | `/ftb minimap` | Show or hide the minimap button |
 | `/ftb compact` | Turn compact bars on or off |
+| `/ftb vertical` / `/ftb horizontal` | Buttons in columns or rows |
 | `/ftb lock` | Lock bar position |
 | `/ftb unlock` | Unlock bar (drag to move) |
 | `/ftb auto` | Automatic positioning above action bars |

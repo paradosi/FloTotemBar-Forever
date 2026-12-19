@@ -23,7 +23,7 @@
 -- Prevent multi-loading
 -- Compare against this copy's own version, so a newer FloLib loaded second
 -- replaces an older one instead of the first-loaded copy always winning.
-if not FLOLIB_VERSION or FLOLIB_VERSION < 1.56 then
+if not FLOLIB_VERSION or FLOLIB_VERSION < 1.57 then
 
 	local _
 	local NUM_SPELL_SLOTS = 10;
@@ -53,7 +53,7 @@ if not FLOLIB_VERSION or FLOLIB_VERSION < 1.56 then
 	end;
 	local TOOLTIP_BG = TOOLTIP_DEFAULT_BACKGROUND_COLOR;
 
-	FLOLIB_VERSION = 1.56;
+	FLOLIB_VERSION = 1.57;
 
 	FLOLIB_ACTIVATE_SPEC = nil; -- retail spell 200749, not available on Classic
 
@@ -238,6 +238,79 @@ if not FLOLIB_VERSION or FLOLIB_VERSION < 1.56 then
 	end
 
 	-- Setup the spell in a FloBar
+	-- Anchor button i where its slot puts it: right of its countdown, or on the
+	-- countdown when that is hidden. In a column, a shared-cooldown bar's later
+	-- buttons go under the button above instead, or they would sit left of
+	-- button 1, which has the one countdown beside it. Compact bars
+	-- (FloTotemBar) use this to put buttons back. Out of combat only.
+	function FloLib_PlaceButton(self, i)
+
+		local name = self:GetName();
+		local button = _G[name.."Button"..i];
+		local countdown = _G[name.."Countdown"..i];
+		local vertical = self.globalSettings and self.globalSettings.vertical;
+
+		button:ClearAllPoints();
+		if self.sharedCooldown and i > 1 and vertical then
+			button:SetPoint("TOP", _G[name.."Button"..(i - 1)], "BOTTOM", 0, -5);
+		elseif self.hideCooldowns or self.sharedCooldown and i > 1 then
+			button:SetPoint("LEFT", countdown, "LEFT", 0, 0);
+		else
+			button:SetPoint("LEFT", countdown, "RIGHT", 3, 0);
+		end
+	end
+
+	-- Place a bar's countdowns and buttons, in a row (the default) or, when the
+	-- bar's globalSettings.vertical is set, in a column from the top down
+	-- (1.57). Every point is set again each time, so the bar can switch either
+	-- way out of combat. Slot i is countdown i, a 4 px status bar, then button
+	-- i, 30 px, 3 px to its right; slots are 5 px apart. With hideCooldowns,
+	-- and with sharedCooldown past the first slot, the countdown is hidden and
+	-- the button sits on it (FloLib_PlaceButton), so the slot is 35 px. Moves secure buttons: call
+	-- it out of combat only.
+	function FloLib_LayoutBar(self, numSpells)
+
+		local name = self:GetName();
+		local vertical = self.globalSettings and self.globalSettings.vertical and true or false;
+
+		for i = 1, NUM_SPELL_SLOTS do
+			local countdown = _G[name.."Countdown"..i];
+			local button = _G[name.."Button"..i];
+
+			countdown:ClearAllPoints();
+			if i == 1 then
+				if vertical then
+					countdown:SetPoint("TOPLEFT", self, "TOPLEFT", 7, -7);
+				else
+					countdown:SetPoint("LEFT", self, "LEFT", 7, 0);
+				end
+			elseif vertical then
+				countdown:SetPoint("TOP", _G[name.."Countdown"..(i - 1)], "BOTTOM", 0, -5);
+			else
+				countdown:SetPoint("LEFT", _G[name.."Button"..(i - 1)], "RIGHT", 5, 0);
+			end
+
+			FloLib_PlaceButton(self, i);
+		end
+
+		-- The bar's size along the buttons, and across them (one slot)
+		local slot, extra;
+		if self.hideCooldowns then
+			slot, extra = 35, 9;
+		elseif self.sharedCooldown then
+			slot, extra = 35, 21;
+		else
+			slot, extra = 42, 12;
+		end
+		if vertical then
+			self:SetWidth(slot + extra);
+			self:SetHeight(numSpells * 35 + 9);
+		else
+			self:SetWidth(numSpells * slot + extra);
+			self:SetHeight(44);
+		end
+	end
+
 	function FloLib_Setup(self)
 
 		-- Protection if no settings
@@ -323,13 +396,7 @@ if not FLOLIB_VERSION or FLOLIB_VERSION < 1.56 then
 			if numSpells > 0 then
 
 				self:Show();
-				if self.hideCooldowns then
-					self:SetWidth(numSpells * 35 + 9 );
-				elseif self.sharedCooldown then
-					self:SetWidth(numSpells * 35 + 21 );
-				else
-					self:SetWidth(numSpells * 42 + 12 );
-				end
+				FloLib_LayoutBar(self, numSpells);
 
 				-- One Masque group per addon (the bar sets masqueGroup), so a
 				-- lone FloAspectBar no longer skins under "FloTotemBar".
@@ -352,9 +419,6 @@ if not FLOLIB_VERSION or FLOLIB_VERSION < 1.56 then
 						group:AddButton(button);
 					end
 
-					if self.hideCooldowns or self.sharedCooldown and i > 1 then
-						button:SetPoint("LEFT", countdown, "LEFT", 0, 0);
-					end
 					if i <= numSpells then
 						button:Show();
 						if self.hideCooldowns or self.sharedCooldown and i > 1 then

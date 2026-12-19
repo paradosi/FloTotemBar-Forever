@@ -69,28 +69,37 @@ FLO_TOTEM_SPELLS = {
 	}
 };
 
+-- Where FIRE, WATER and AIR go relative to each other, for horizontal bars.
+-- With "Vertical bars" on, FloTotemBar_LayoutPoint swaps x and y in these, so
+-- rows become columns (label -> verticalLabel). rows lists the bars of each
+-- row (each column, when vertical), for the auto position's offset.
 FLO_TOTEM_LAYOUTS = {
-	["1row"] = { label = FLO_TOTEM_1ROW, offset = 0,
+	["1row"] = { label = FLO_TOTEM_1ROW, verticalLabel = FLO_TOTEM_1COL,
+		rows = { { "FloBarEARTH", "FloBarFIRE", "FloBarWATER", "FloBarAIR" } }, offset = 0,
 		["FloBarFIRE"] = { "LEFT", "FloBarEARTH", "RIGHT", 3, 0 },
 		["FloBarWATER"] = { "LEFT", "FloBarFIRE", "RIGHT", 3, 0 },
 		["FloBarAIR"] = { "LEFT", "FloBarWATER", "RIGHT", 3, 0 },
 	},
-	["2rows"] = { label = FLO_TOTEM_2ROWS, offset = 1,
+	["2rows"] = { label = FLO_TOTEM_2ROWS, verticalLabel = FLO_TOTEM_2COLS,
+		rows = { { "FloBarEARTH", "FloBarFIRE" }, { "FloBarWATER", "FloBarAIR" } }, offset = 1,
 		["FloBarFIRE"] = { "LEFT", "FloBarEARTH", "RIGHT", 3, 0 },
 		["FloBarWATER"] = { "TOPLEFT", "FloBarEARTH", "BOTTOMLEFT", 0, 0 },
 		["FloBarAIR"] = { "LEFT", "FloBarWATER", "RIGHT", 3, 0 },
 	},
-	["4rows"] = { label = FLO_TOTEM_4ROWS, offset = 3,
+	["4rows"] = { label = FLO_TOTEM_4ROWS, verticalLabel = FLO_TOTEM_4COLS,
+		rows = { { "FloBarEARTH" }, { "FloBarFIRE" }, { "FloBarWATER" }, { "FloBarAIR" } }, offset = 3,
 		["FloBarFIRE"] = { "TOPLEFT", "FloBarEARTH", "BOTTOMLEFT", 0, 0 },
 		["FloBarWATER"] = { "TOPLEFT", "FloBarFIRE", "BOTTOMLEFT", 0, 0 },
 		["FloBarAIR"] = { "TOPLEFT", "FloBarWATER", "BOTTOMLEFT", 0, 0 },
 	},
-	["2rows-reverse"] = { label = FLO_TOTEM_2ROWS_REVERSE, offset = 0,
+	["2rows-reverse"] = { label = FLO_TOTEM_2ROWS_REVERSE, verticalLabel = FLO_TOTEM_2COLS_REVERSE,
+		rows = { { "FloBarEARTH", "FloBarFIRE" }, { "FloBarWATER", "FloBarAIR" } }, offset = 0,
 		["FloBarFIRE"] = { "LEFT", "FloBarEARTH", "RIGHT", 3, 0 },
 		["FloBarWATER"] = { "BOTTOMLEFT", "FloBarEARTH", "TOPLEFT", 0, 0 },
 		["FloBarAIR"] = { "LEFT", "FloBarWATER", "RIGHT", 3, 0 },
 	},
-	["4rows-reverse"] = { label = FLO_TOTEM_4ROWS_REVERSE, offset = 0,
+	["4rows-reverse"] = { label = FLO_TOTEM_4ROWS_REVERSE, verticalLabel = FLO_TOTEM_4COLS_REVERSE,
+		rows = { { "FloBarEARTH" }, { "FloBarFIRE" }, { "FloBarWATER" }, { "FloBarAIR" } }, offset = 0,
 		["FloBarFIRE"] = { "BOTTOMLEFT", "FloBarEARTH", "TOPLEFT", 0, 0 },
 		["FloBarWATER"] = { "BOTTOMLEFT", "FloBarFIRE", "TOPLEFT", 0, 0 },
 		["FloBarAIR"] = { "BOTTOMLEFT", "FloBarWATER", "TOPLEFT", 0, 0 },

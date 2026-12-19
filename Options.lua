@@ -131,6 +131,29 @@ function FloTotemBar_SetCompact(on)
 	Say("compact bars "..(on and "on: hover a bar's button for its other spells" or "off"));
 end
 
+-- Vertical bars: each bar's buttons in a column, top down (FloLib 1.57), and
+-- the shaman layouts turned so their rows become columns. Saved per talent
+-- group, like compact bars.
+function FloTotemBar_SetVertical(on)
+
+	if not NotInCombat() then
+		return;
+	end
+	local primary = PrimaryBar();
+	if not primary then
+		return;
+	end
+	primary.globalSettings.vertical = on or nil;
+	for _, k in ipairs(BAR_ORDER) do
+		local bar = _G["FloBar"..k];
+		if bar and bar.settings then
+			FloLib_Setup(bar);
+		end
+	end
+	FloTotemBar_UpdatePositions();
+	Say("bars "..(on and "vertical" or "horizontal"));
+end
+
 function FloTotemBar_SetMinimapButton(show)
 
 	FLOTOTEMBAR_OPTIONS.minimap.hide = (not show) or nil;
@@ -228,7 +251,12 @@ function FloTotemBar_InitOptions()
 		FloTotemBar_SetBorders(nil, value);
 		Sync();
 	end;
-	local compact = W.Check(host, borders, -6, "Compact bars");
+	local vertical = W.Check(host, borders, -6, isShaman and "Vertical bars" or "Vertical bar");
+	vertical.onChange = function(value)
+		FloTotemBar_SetVertical(value);
+		Sync();
+	end;
+	local compact = W.Check(host, vertical, -6, "Compact bars");
 	compact.onChange = function(value)
 		FloTotemBar_SetCompact(value);
 		Sync();
@@ -324,9 +352,11 @@ function FloTotemBar_InitOptions()
 		position:Set(PrimaryBar().settings.position);
 		for _, b in ipairs(layoutButtons) do
 			b:SetSelected(b.value == options.barLayout);
+			b:SetLabel(FloTotemBar_LayoutLabel(FLO_TOTEM_LAYOUTS[b.value]));
 		end
 		scale:SetValue(math.floor(options.scale * 100 + 0.5));
 		borders:SetChecked(options.borders);
+		vertical:SetChecked(options.vertical);
 		compact:SetChecked(options.compact);
 		if hideBlizzard then
 			hideBlizzard:SetChecked(FLOTOTEMBAR_OPTIONS.hideBlizzard);

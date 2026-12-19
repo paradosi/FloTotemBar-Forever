@@ -62,6 +62,12 @@ FLO_TOTEM_2ROWS = "2 Rows - Downwards";
 FLO_TOTEM_4ROWS = "4 Rows - Downwards";
 FLO_TOTEM_2ROWS_REVERSE = "2 Rows - Upwards";
 FLO_TOTEM_4ROWS_REVERSE = "4 Rows - Upwards";
+-- The same layouts with "Vertical bars" on: rows become columns
+FLO_TOTEM_1COL = "1 Column";
+FLO_TOTEM_2COLS = "2 Columns - Rightwards";
+FLO_TOTEM_4COLS = "4 Columns - Rightwards";
+FLO_TOTEM_2COLS_REVERSE = "2 Columns - Leftwards";
+FLO_TOTEM_4COLS_REVERSE = "4 Columns - Leftwards";
 
 -- Tooltips
 

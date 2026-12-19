@@ -164,7 +164,7 @@ FLOLIB_LAYOUT = "Layout"
 ERR_NOT_IN_COMBAT = "You can't do that while in combat"
 FLO_TOTEM_LAYOUTS_ORDER = { "1row", "2rows", "4rows", "2rows-reverse", "4rows-reverse" }
 FLO_TOTEM_LAYOUTS = {}
-for _, v in ipairs(FLO_TOTEM_LAYOUTS_ORDER) do FLO_TOTEM_LAYOUTS[v] = { label = "Layout " .. v } end
+for _, v in ipairs(FLO_TOTEM_LAYOUTS_ORDER) do FLO_TOTEM_LAYOUTS[v] = { label = "Layout " .. v, verticalLabel = "Columns " .. v } end
 function CloseDropDownMenus() end
 
 local calls = {}
@@ -182,6 +182,9 @@ function FloTotemBar_ReadCmd(cmd)
 end
 function FloTotemBar_SetLayout(_, v) options.barLayout = v; Record("SetLayout")(v) end
 function FloTotemBar_SetBorders(_, v) options.borders = v; Record("SetBorders")(v) end
+-- FloTotemBar.lua's own, which this test doesn't load
+function FloTotemBar_LayoutLabel(layout) return options.vertical and layout.verticalLabel or layout.label end
+FloTotemBar_UpdatePositions = Record("UpdatePositions")
 function FloLib_ToggleSpell(_, bar, i)
     bar.settings.hiddenSpells[i] = not bar.settings.hiddenSpells[i] or nil
     Record("ToggleSpell")(bar.name, i)
@@ -261,6 +264,19 @@ checks["Hide Blizzard's totem bar"]:Click()
 check(FLOTOTEMBAR_OPTIONS.hideBlizzard == true, "shaman: hide Blizzard's bar")
 checks["Compact bars"]:Click()
 check(options.compact == true, "shaman: compact bars on")
+calls = {}
+checks["Vertical bars"]:Click()
+local setups = 0
+for _, c in ipairs(calls) do if c[1] == "Setup" then setups = setups + 1 end end
+check(options.vertical == true and setups == 4 and Last()[1] == "UpdatePositions",
+    "shaman: vertical bars on, every bar laid out again, then placed")
+check(buttons["LAYOUT 2ROWS"].label.text == "COLUMNS 2ROWS", "shaman: vertical bars name the layouts as columns")
+checks["Vertical bars"]:Click()
+check(options.vertical == nil and buttons["LAYOUT 2ROWS"].label.text == "LAYOUT 2ROWS", "shaman: and back to rows")
+state.combat = true
+checks["Vertical bars"]:Click()
+check(options.vertical == nil and not checks["Vertical bars"].checked, "shaman: in combat vertical is refused")
+state.combat = false
 checks["Searing Totem"]:Click()
 check(Last()[1] == "ToggleSpell" and Last()[2] == "FIRE" and Last()[3] == 1, "shaman: unticking a totem hides it on its own bar")
 checks["Show borders"]:Click()
@@ -282,6 +298,8 @@ FloTotemBar_InitOptions()
 FloTotemBarOptions:Show()
 checks, buttons, sliders = Controls(FloTotemBarOptions)
 check(buttons["LAYOUT 1ROW"] == nil and checks["Hide Blizzard's totem bar"] == nil, "hunter: no shaman-only controls")
+checks["Vertical bar"]:Click()
+check(options.vertical == true, "hunter: vertical bar on")
 check(checks["Freezing Trap"] and checks["Freezing Trap"].checked, "hunter: traps listed")
 checks["Freezing Trap"]:Click()
 check(Last()[1] == "ToggleSpell" and Last()[2] == "TRAP" and Last()[3] == 2, "hunter: unticking a trap hides it")

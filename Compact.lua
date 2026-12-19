@@ -146,8 +146,8 @@ function FloTotemBar_ApplyCompact(self)
 			button:SetAttribute("useOnKeyDown", true);
 			button:Hide();
 		else
-			-- where FloLib_Setup puts them on a shared-cooldown bar
-			button:SetPoint("LEFT", _G[name.."Countdown"..i], "LEFT", 0, 0);
+			-- where FloLib_Setup puts them, in a row or a column
+			FloLib_PlaceButton(self, i);
 			button:SetFrameStrata(self:GetFrameStrata());
 			-- back to the ActionButtonUseKeyDown CVar
 			button:SetAttribute("useOnKeyDown", nil);
@@ -160,5 +160,7 @@ function FloTotemBar_ApplyCompact(self)
 	if compact and count > 0 then
 		-- one button and the shared countdown (FloLib: numSpells * 35 + 21)
 		self:SetWidth(35 + 21);
+		-- and one slot high, if FloLib laid it out vertically
+		self:SetHeight(44);
 	end
 end

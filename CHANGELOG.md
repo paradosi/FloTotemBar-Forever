@@ -4,6 +4,11 @@ All notable changes to FloTotemBar-Forever will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Added
+- Vertical bars: each bar's buttons in a column, top down, instead of a row. Tick "Vertical bars" in the settings, or type `/ftb vertical` (`/ftb horizontal` goes back). For shamans the four layouts turn with them: "1 Row" becomes "1 Column", "2 Rows - Downwards" becomes "2 Columns - Rightwards", and so on. Works with compact bars. Saved per character, like the scale
+
 ## [1.6.3] - 2026-12-01
 
 ### Fixed

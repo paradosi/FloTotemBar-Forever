@@ -316,7 +316,7 @@ function FloTotemBar_ReadCmd(line)
 
 	local cmd, var = strsplit(' ', line or "");
 
-	if InCombatLockdown() and (cmd == "scale" or cmd == "lock" or cmd == "unlock" or cmd == "auto" or cmd == "compact") then
+	if InCombatLockdown() and (cmd == "scale" or cmd == "lock" or cmd == "unlock" or cmd == "auto" or cmd == "compact" or cmd == "vertical" or cmd == "horizontal") then
 		-- moving or scaling a bar moves its secure buttons: blocked in combat
 		DEFAULT_CHAT_FRAME:AddMessage("FloTotemBar: "..(ERR_NOT_IN_COMBAT or "You can't do that while in combat"));
 	elseif cmd == "scale" and tonumber(var) then
@@ -336,6 +336,8 @@ function FloTotemBar_ReadCmd(line)
 			..(blizzardBarPending and " after combat" or ""));
 	elseif cmd == "options" or cmd == "config" then
 		FloTotemBar_OpenOptions();
+	elseif cmd == "vertical" or cmd == "horizontal" then
+		FloTotemBar_SetVertical(cmd == "vertical");
 	elseif cmd == "compact" then
 		FloTotemBar_SetCompact(not ACTIVE_OPTIONS.compact);
 	elseif cmd == "minimap" then
@@ -363,6 +365,7 @@ function FloTotemBar_ReadCmd(line)
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb options : Open the settings (Esc > Options > AddOns)" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb minimap : Show/hide the minimap button" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb compact : One button per bar, the others on hover" );
+		DEFAULT_CHAT_FRAME:AddMessage( "/ftb vertical|horizontal : Buttons in columns or rows" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb lock|unlock : lock/unlock position" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb borders|noborders : show/hide borders" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb auto : Automatic positioning" );
@@ -503,6 +506,54 @@ function FloTotemBar_OnSetup(self)
 	-- Compact bars (Compact.lua): one button, the rest on hover
 	FloTotemBar_ApplyCompact(self);
 
+	-- A vertical bar's height follows its spell count, and Earth's auto
+	-- position depends on the heights of the columns below it
+	if ACTIVE_OPTIONS.vertical and FLO_CLASS_NAME == "SHAMAN" and not InCombatLockdown()
+			and FloBarEARTH and FloBarEARTH.settings then
+		FloTotemBar_UpdatePosition(FloBarEARTH);
+	end
+
+end
+
+-- Vertical bars swap x and y in a layout's points, so its rows become
+-- columns: a bar to the right becomes a bar below, a row below becomes a
+-- column to the right. A point keeps its corner on the diagonal (TOPLEFT,
+-- BOTTOMRIGHT) and trades the others.
+local TRANSPOSED_POINT = {
+	TOPLEFT = "TOPLEFT", BOTTOMRIGHT = "BOTTOMRIGHT", CENTER = "CENTER",
+	LEFT = "TOP", TOP = "LEFT", RIGHT = "BOTTOM", BOTTOM = "RIGHT",
+	TOPRIGHT = "BOTTOMLEFT", BOTTOMLEFT = "TOPRIGHT",
+};
+
+function FloTotemBar_LayoutPoint(layout, barName)
+
+	local p, rel, rp, x, y = unpack(layout[barName]);
+	if not ACTIVE_OPTIONS.vertical then
+		return p, rel, rp, x, y;
+	end
+	return TRANSPOSED_POINT[p], rel, TRANSPOSED_POINT[rp], -y, -x;
+end
+
+function FloTotemBar_LayoutLabel(layout)
+
+	return ACTIVE_OPTIONS.vertical and layout.verticalLabel or layout.label;
+end
+
+-- With vertical bars every column hangs from the top of the Earth bar, so
+-- the auto position lifts Earth by how far the longest column reaches below
+-- it (bars in a column are 3 px apart). Bar heights follow their spell count.
+local function VerticalOffset(layout, earth)
+
+	local deepest = earth:GetHeight();
+	for _, column in ipairs(layout.rows) do
+		local depth = 0;
+		for i, barName in ipairs(column) do
+			local bar = _G[barName];
+			depth = depth + (bar and bar:GetHeight() or 0) + (i > 1 and 3 or 0);
+		end
+		deepest = math.max(deepest, depth);
+	end
+	return deepest - earth:GetHeight();
 end
 
 function FloTotemBar_UpdatePosition(self)
@@ -542,7 +593,12 @@ function FloTotemBar_UpdatePosition(self)
 
 		if FLO_CLASS_NAME == "HUNTER" then
             if FloAspectBar ~= nil then
-                self:SetPoint("LEFT", FloAspectBar, "RIGHT", 10/ACTIVE_OPTIONS.scale, 0);
+                if ACTIVE_OPTIONS.vertical then
+                    -- two columns side by side, tops level
+                    self:SetPoint("TOPLEFT", FloAspectBar, "TOPRIGHT", 10/ACTIVE_OPTIONS.scale, 0);
+                else
+                    self:SetPoint("LEFT", FloAspectBar, "RIGHT", 10/ACTIVE_OPTIONS.scale, 0);
+                end
             else
 			    self:SetPoint("BOTTOMLEFT", anchorFrame, "TOPLEFT", 326/ACTIVE_OPTIONS.scale, (yOffset + yOffset2)/ACTIVE_OPTIONS.scale);
             end
@@ -550,11 +606,19 @@ function FloTotemBar_UpdatePosition(self)
 			self:SetPoint("BOTTOMLEFT", anchorFrame, "TOPLEFT", 326/ACTIVE_OPTIONS.scale, (yOffset + yOffset1)/ACTIVE_OPTIONS.scale);
 		else
 			local finalOffset = layout.offset * self:GetHeight();
-			self:SetPoint("BOTTOMLEFT", anchorFrame, "TOPLEFT", 164, (yOffset + yOffset1)/ACTIVE_OPTIONS.scale + finalOffset);
+			local xOffset = 164;
+			if ACTIVE_OPTIONS.vertical then
+				finalOffset = VerticalOffset(layout, self);
+				-- the Leftwards layouts put their other columns left of Earth
+				if string.find(ACTIVE_OPTIONS.barLayout, "reverse") then
+					xOffset = xOffset + (#layout.rows - 1) * self:GetWidth();
+				end
+			end
+			self:SetPoint("BOTTOMLEFT", anchorFrame, "TOPLEFT", xOffset, (yOffset + yOffset1)/ACTIVE_OPTIONS.scale + finalOffset);
 		end
 
 	elseif FLO_CLASS_NAME == "SHAMAN" then
-		self:SetPoint(unpack(layout[self:GetName()]));
+		self:SetPoint(FloTotemBar_LayoutPoint(layout, self:GetName()));
 	end
 end
 
@@ -645,7 +709,7 @@ function FloTotemBar_SetLayoutMenu()
 	for i = 1, #FLO_TOTEM_LAYOUTS_ORDER do
 		local value = FLO_TOTEM_LAYOUTS_ORDER[i];
 		local info = UIDropDownMenu_CreateInfo();
-		info.text = FLO_TOTEM_LAYOUTS[value].label;
+		info.text = FloTotemBar_LayoutLabel(FLO_TOTEM_LAYOUTS[value]);
 		info.value = value;
 		info.func = FloTotemBar_SetLayout;
 		info.arg1 = value;

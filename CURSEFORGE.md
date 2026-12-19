@@ -13,6 +13,7 @@ Shamans get a bar per element, hunters a trap bar, paladins a seal bar: clickabl
 - **Shaman:** four bars, Earth, Fire, Water and Air, with each totem's remaining time. Several layouts: one row, two rows, four rows, reversed.
 - **Hunter:** a trap bar (Immolation, Freezing, Frost, Explosive) with cooldowns. It docks beside FloAspectBar Forever when both are installed.
 - **Paladin:** a seal bar with every seal, including Forever's Seal of Fury.
+- **Vertical bars** (optional): buttons in columns instead of rows; the shaman layouts turn into columns with them.
 - **Compact bars** (optional): one button per bar showing the spell you used last; hover it for the rest, click one to cast it. Works in combat.
 - **Keybinds** through the game's Key Bindings menu (traps and seals use the Earth bar's bindings).
 - **Your order, your spells.** Drag spells on and off the bars; hide the ones you don't use.
@@ -38,6 +39,7 @@ Trap and seal timers always run their full length: WoW Forever doesn't let addon
 | `/ftb options` | Open the settings panel |
 | `/ftb minimap` | Show or hide the minimap button |
 | `/ftb compact` | Compact bars on or off |
+| `/ftb vertical` / `/ftb horizontal` | Buttons in columns or rows |
 | `/ftb lock` / `/ftb unlock` | Lock the bars, or unlock them to drag |
 | `/ftb auto` | Place them automatically above your action bars |
 | `/ftb scale <num>` | Set the scale, e.g. `/ftb scale 1.5` |
