@@ -43,7 +43,7 @@ Originally created by **Floraline** (MPL 2.0). Maintained for WoW Forever by **p
 ![Paladin Seal Bar](https://raw.githubusercontent.com/paradosi/FloTotemBar-Forever/main/media/screenshots/paladin-seal-bar.png)
 
 ### Settings
-<img src="https://raw.githubusercontent.com/paradosi/FloTotemBar-Forever/main/media/screenshots/settings.jpg" width="560" alt="The FloTotemBar settings panel, as a Shaman">
+<img src="https://raw.githubusercontent.com/paradosi/FloTotemBar-Forever/main/media/screenshots/settings.png" width="560" alt="The FloTotemBar settings panel, as a Hunter">
 
 ### Context Menu
 ![Context Menu](https://raw.githubusercontent.com/paradosi/FloTotemBar-Forever/main/media/screenshots/context-menu.png)
