@@ -9,7 +9,7 @@
 -- Printed in the login banner. NOT read from the TOC -- bump it here AND in
 -- both .toc files on every release. This drifted once already (fixed in
 -- bc025dd) and FloAspectBar's equivalent drifted for two releases.
-local VERSION = "1.7.0"
+local VERSION = "1.8.0"
 
 -------------------------------------------------------------------------------
 -- Variables
@@ -340,6 +340,8 @@ function FloTotemBar_ReadCmd(line)
 		FloTotemBar_SetVertical(cmd == "vertical");
 	elseif cmd == "compact" then
 		FloTotemBar_SetCompact(not ACTIVE_OPTIONS.compact);
+	elseif cmd == "tooltips" then
+		FloTotemBar_SetTooltips(ACTIVE_OPTIONS.hideTooltips);
 	elseif cmd == "minimap" then
 		if FLOTOTEMBAR_OPTIONS.minimap then
 			FloTotemBar_SetMinimapButton(FLOTOTEMBAR_OPTIONS.minimap.hide);
@@ -364,6 +366,7 @@ function FloTotemBar_ReadCmd(line)
 		DEFAULT_CHAT_FRAME:AddMessage( "FloTotemBar usage :" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb options : Open the settings (Esc > Options > AddOns)" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb minimap : Show/hide the minimap button" );
+		DEFAULT_CHAT_FRAME:AddMessage( "/ftb tooltips : Show/hide the tooltips on the bars" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb compact : One button per bar, the others on hover" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb vertical|horizontal : Buttons in columns or rows" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/ftb lock|unlock : lock/unlock position" );

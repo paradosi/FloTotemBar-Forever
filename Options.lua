@@ -154,6 +154,22 @@ function FloTotemBar_SetVertical(on)
 	Say("bars "..(on and "vertical" or "horizontal"));
 end
 
+-- Tooltips on the bars: the spell's on a button and the time left on a countdown
+-- (FloLib 1.58). Nothing secure is touched, so this works in combat. Saved per
+-- talent group, like the scale.
+function FloTotemBar_SetTooltips(show)
+
+	local primary = PrimaryBar();
+	if not primary then
+		return;
+	end
+	primary.globalSettings.hideTooltips = (not show) or nil;
+	if not show then
+		GameTooltip:Hide();  -- one may be up, when typed while hovering
+	end
+	Say("tooltips "..(show and "shown" or "hidden"));
+end
+
 function FloTotemBar_SetMinimapButton(show)
 
 	FLOTOTEMBAR_OPTIONS.minimap.hide = (not show) or nil;
@@ -262,18 +278,22 @@ function FloTotemBar_InitOptions()
 		Sync();
 	end;
 	local compactNote = W.Note(host, compact, -4, "one button per bar; hover it for the rest");
-	below = compactNote;
+	local tooltips = W.Check(host, compactNote, -10, "Show tooltips");
+	tooltips.onChange = function(value)
+		FloTotemBar_SetTooltips(value);
+	end;
+	below = tooltips;
 
 	local hideBlizzard;
 	if isShaman then
-		hideBlizzard = W.Check(host, compactNote, -10, "Hide Blizzard's totem bar");
+		hideBlizzard = W.Check(host, tooltips, -6, "Hide Blizzard's totem bar");
 		hideBlizzard.onChange = function(value)
 			FloTotemBar_ReadCmd(value and "hideblizzard" or "showblizzard");
 		end;
 		below = hideBlizzard;
 	end
 
-	local minimap = W.Check(host, below, isShaman and -6 or -10, "Show minimap button");
+	local minimap = W.Check(host, below, -6, "Show minimap button");
 	minimap.onChange = function(value)
 		FloTotemBar_SetMinimapButton(value);
 	end;
@@ -358,6 +378,7 @@ function FloTotemBar_InitOptions()
 		borders:SetChecked(options.borders);
 		vertical:SetChecked(options.vertical);
 		compact:SetChecked(options.compact);
+		tooltips:SetChecked(not options.hideTooltips);
 		if hideBlizzard then
 			hideBlizzard:SetChecked(FLOTOTEMBAR_OPTIONS.hideBlizzard);
 		end

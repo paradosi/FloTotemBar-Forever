@@ -16,6 +16,7 @@ Originally created by **Floraline** (MPL 2.0). Maintained for WoW Forever by **p
 - **Hunter Trap Bar** — Immolation, Freezing, Frost and Explosive traps with cooldown tracking
 - **Paladin Seal Bar** — All seals, including Forever's Seal of Fury
 - **Click to cast** — Left-click any spell to cast it
+- **Tooltips** — Hover for full spell details; can be turned off (settings, or `/ftb tooltips`)
 - **Cooldown & duration timers** — Visual countdown on active totems and trap cooldowns
 - **Multiple layout options** — Shamans can choose from various totem bar arrangements
 - **Compact bars** — Optional: one button per bar showing the spell you picked last; hover it for the bar's other spells, click one to cast it and make it the bar's button (works in combat)
@@ -61,6 +62,7 @@ header, and its **Help and bug reports** button opens this repository's address,
 | `/ftb` | Show help |
 | `/ftb options` | Open the settings panel |
 | `/ftb minimap` | Show or hide the minimap button |
+| `/ftb tooltips` | Show or hide the tooltips on the bars |
 | `/ftb compact` | Turn compact bars on or off |
 | `/ftb vertical` / `/ftb horizontal` | Buttons in columns or rows |
 | `/ftb lock` | Lock bar position |

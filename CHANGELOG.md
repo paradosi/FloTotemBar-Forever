@@ -4,6 +4,11 @@ All notable changes to FloTotemBar-Forever will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.8.0] - 2027-01-01
+
+### Added
+- Turn off the tooltips on the bars: untick "Show tooltips" in the settings, or type `/ftb tooltips`. It covers both the spell tooltip and the time left on a countdown. Saved per character, like the scale; the minimap button keeps its tooltip
+
 ## [1.7.0] - 2026-12-19
 
 ### Added

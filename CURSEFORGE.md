@@ -38,6 +38,7 @@ Trap and seal timers always run their full length: WoW Forever doesn't let addon
 | `/ftb` | Help, the version and the GitHub link |
 | `/ftb options` | Open the settings panel |
 | `/ftb minimap` | Show or hide the minimap button |
+| `/ftb tooltips` | Show or hide the tooltips on the bars |
 | `/ftb compact` | Compact bars on or off |
 | `/ftb vertical` / `/ftb horizontal` | Buttons in columns or rows |
 | `/ftb lock` / `/ftb unlock` | Lock the bars, or unlock them to drag |

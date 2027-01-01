@@ -281,6 +281,13 @@ checks["Searing Totem"]:Click()
 check(Last()[1] == "ToggleSpell" and Last()[2] == "FIRE" and Last()[3] == 1, "shaman: unticking a totem hides it on its own bar")
 checks["Show borders"]:Click()
 check(options.borders == false, "shaman: borders off")
+state.combat = true
+check(checks["Show tooltips"].checked, "shaman: tooltips start on")
+checks["Show tooltips"]:Click()
+check(options.hideTooltips == true, "shaman: tooltips off, in combat too")
+state.combat = false
+checks["Show tooltips"]:Click()
+check(options.hideTooltips == nil, "shaman: tooltips back on")
 checks["Show minimap button"]:Click()
 check(FLOTOTEMBAR_OPTIONS.minimap.hide == true, "shaman: minimap button off")
 
@@ -303,6 +310,26 @@ check(options.vertical == true, "hunter: vertical bar on")
 check(checks["Freezing Trap"] and checks["Freezing Trap"].checked, "hunter: traps listed")
 checks["Freezing Trap"]:Click()
 check(Last()[1] == "ToggleSpell" and Last()[2] == "TRAP" and Last()[3] == 2, "hunter: unticking a trap hides it")
+
+---- Tooltips off: FloLib's own functions, cut from the real file
+
+do
+    local src = io.open("FloLib.lua"):read("*a"):gsub("\r\n", "\n")
+    local code = src:match("(\tfunction FloLib_TooltipsHidden.-\n\tend\n)") .. src:match("(\tfunction FloLib_Button_SetTooltip.-\n\tend\n)")
+    assert(loadstring(code))()
+    local shown
+    GetCVar = function() return "0" end
+    FloLib_GetMaxRankId = function(s) return s.id end
+    GameTooltip.SetSpellByID = function(_, id) shown = id end
+    local parent = { globalSettings = {}, settings = { position = "lock" }, spells = { { id = 77 } } }
+    local button = { GetParent = function() return parent end, GetID = function() return 1 end }
+    FloLib_Button_SetTooltip(button)
+    check(shown == 77, "tooltips on by default: hovering shows the spell")
+    shown = nil
+    parent.globalSettings.hideTooltips = true
+    FloLib_Button_SetTooltip(button)
+    check(shown == nil and FloLib_TooltipsHidden(button), "tooltips off: hovering shows nothing")
+end
 
 print(failures == 0 and "\nall passed" or ("\n" .. failures .. " failed"))
 os.exit(failures == 0 and 0 or 1)

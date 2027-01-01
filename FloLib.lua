@@ -23,7 +23,7 @@
 -- Prevent multi-loading
 -- Compare against this copy's own version, so a newer FloLib loaded second
 -- replaces an older one instead of the first-loaded copy always winning.
-if not FLOLIB_VERSION or FLOLIB_VERSION < 1.57 then
+if not FLOLIB_VERSION or FLOLIB_VERSION < 1.58 then
 
 	local _
 	local NUM_SPELL_SLOTS = 10;
@@ -53,7 +53,7 @@ if not FLOLIB_VERSION or FLOLIB_VERSION < 1.57 then
 	end;
 	local TOOLTIP_BG = TOOLTIP_DEFAULT_BACKGROUND_COLOR;
 
-	FLOLIB_VERSION = 1.57;
+	FLOLIB_VERSION = 1.58;
 
 	FLOLIB_ACTIVATE_SPEC = nil; -- retail spell 200749, not available on Classic
 
@@ -527,7 +527,17 @@ if not FLOLIB_VERSION or FLOLIB_VERSION < 1.57 then
 
 	end
 
+	-- Whether the bar this button or countdown sits on has its tooltips turned
+	-- off (bar.globalSettings.hideTooltips, 1.58). FloLib.xml asks it too.
+	function FloLib_TooltipsHidden(self)
+		local options = self:GetParent().globalSettings;
+		return (options and options.hideTooltips) and true or false;
+	end
+
 	function FloLib_Button_SetTooltip(self)
+		if FloLib_TooltipsHidden(self) then
+			return;
+		end
 		if GetCVar("UberTooltips") == "1" then
 			if self:GetParent().settings.position ~= "auto" then
 				GameTooltip:SetOwner(self, "ANCHOR_RIGHT");

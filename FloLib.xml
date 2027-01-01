@@ -105,7 +105,7 @@
 				FloLib_BarDropDown_Show(self:GetParent(), button);
 			</OnMouseUp>
 			<OnEnter>
-				if self:GetValue() ~= 0 then
+				if self:GetValue() ~= 0 and not FloLib_TooltipsHidden(self) then
 					GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
 					GameTooltip:SetText(string.format(SecondsToTimeAbbrev(self:GetValue())), HIGHLIGHT_FONT_COLOR.r, HIGHLIGHT_FONT_COLOR.g, HIGHLIGHT_FONT_COLOR.b);
 					GameTooltip:AddLine();
